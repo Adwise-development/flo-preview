@@ -370,6 +370,31 @@ body.page-template-legal .nvb__nav[data-state="open"] {
 	}
 }
 
+/* Kamila 14.12, slajd 56 (menu jak t1energy.com/legal/…): od 1200 i na
+ * telefonie z JS menu jest nakładką o wysokości 0 (inc/legal.php,
+ * `flo_nvb_overlay`), więc treść dostaje z powrotem wysokość dawnego paska
+ * (3,5 rem): etykieta zostaje w y 239 przy 1920 (T1: 240). 900–1200 i bez JS
+ * zostaje pasek, bez dopłaty. Białe tło paska z reguły wyżej nie maluje się
+ * (wysokość 0), pigułkę maluje szkło z navbara (T1: czerń 50%, blur 25). */
+@media (width >= 1200px) {
+
+	body.page-template-legal .flo-legal__inner {
+		padding-top: calc(clamp(3.5rem, 13cqi, 11.4375rem) + 3.5rem);
+	}
+}
+
+@media (width < 56.25em) and (width < 1200px) {
+
+	html.js body.page-template-legal .flo-legal__inner {
+		padding-top: calc(clamp(3.5rem, 13cqi, 11.4375rem) + 3.5rem);
+	}
+
+	/* Otwarte menu: ciemny panel pod logo, więc logo białe (jak na Home). */
+	html.js.flo-menu-open body.page-template-legal .nvb__logo {
+		color: var(--wp--preset--color--white);
+	}
+}
+
 body.page-template-legal .nvb__logo:focus-visible,
 body.page-template-legal .nvb__burger:focus-visible {
 	outline-color: var(--wp--preset--color--pure-black);
