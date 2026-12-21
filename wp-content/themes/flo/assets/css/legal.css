@@ -361,7 +361,11 @@ body.page-template-legal .nvb__nav[data-state="open"] {
 	color: var(--wp--preset--color--white);
 }
 
-@media (width >= 56.25em), (width >= 1200px) {
+/* Od 1200 pigułka bez własnego tła: maluje ją szkło z navbara (czerń 50 %,
+ * blur 25) jak na Home i na T1 (Kamila 20.12, slajd 21: „brak jest
+ * przezroczystości - tutaj menu tak samo pracuje jak na stronie”). Było: ta
+ * reguła także od 1200, szary 72 % zakrywał szkło. 900–1200 pasek zostaje. */
+@media (width >= 56.25em) and (width < 1200px) {
 
 	body.page-template-legal .nvb__nav,
 	body.page-template-legal .nvb__nav[data-state] {
