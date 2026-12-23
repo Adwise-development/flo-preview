@@ -369,8 +369,8 @@ body.page-template-legal .nvb__nav[data-state="open"] {
 
 	body.page-template-legal .nvb__nav,
 	body.page-template-legal .nvb__nav[data-state] {
-		background: rgb(71 75 75 / 72%);
-		color: var(--wp--preset--color--white);
+		background: rgb(23 23 23 / 12%); /* Kamila 22.12: „większą przezroczystość paska” (było rgb(71 75 75 / 72%), białe litery) */
+		color: var(--wp--preset--color--pure-black);
 	}
 }
 
